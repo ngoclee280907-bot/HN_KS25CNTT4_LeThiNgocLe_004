@@ -131,23 +131,10 @@ select *
 from Candidates
 order by hometown asc;
 
--- hien thi app_id,full_name, major_name, apply_date cua thi sinh Ha Noi
-select a.app_id, c.full_name, m.major_name, a.apply_date
-from Applications a
-join Candidates c on a.candidate_id = c.candidate_id
-join Majors m on a.major_id = m.major_id
-where c.hometown = 'Hà Nội';
-
 -- thong ke moi khoa co so nganh dao tao
 select department, count(*) as total_majors
 from Majors
 group by department;
-
--- liet ke ten nganh hoc va tong ho so
-select m.major_name, count(a.app_id) as total_applications
-from Majors m
-left join Applications a on m.major_id = a.major_id
-group by m.major_id, m.major_name;
 
 -- tim cac nganh chua co nguoi dang ki
 select m.*
@@ -155,6 +142,13 @@ from Majors m
 left join Applications a on m.major_id = a.major_id
 where a.app_id is null;
 
+-- tinh tong hoc phi du kien thu duoc tu nhung thi sinh trung tuyen theo tung nganh 
+
+-- hien thi ten cac thi sinh da nop ho so vao tu 2 nganh hoc khac nhau tro len
+
+-- tim nganh co muc hoc phi cao nhat trong he thong
+
+-- liet ke thong tin cac thi sinh nam 2006 da trung tuyen vao khoa CNTT
 
 
 
